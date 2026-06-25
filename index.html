@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Немецкий язык: Порядок слов (вопросы, инверсия) | Интерактивные упражнения</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8EC;
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            color: #2C2C2C;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1E3A5F;
+            border-left: 6px solid #E5A93D;
+            padding-left: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            color: #2C2C2C;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #E5A93D;
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+
+        .task-section {
+            background: rgba(255, 248, 236, 0.7);
+            border-radius: 28px;
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(229, 169, 61, 0.25);
+            transition: box-shadow 0.2s;
+        }
+
+        .task-section:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        .task-title {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #1E3A5F;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .task-title span {
+            background: #E5A93D;
+            color: #1E3A5F;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 60px;
+        }
+
+        .task-desc {
+            color: #4a5568;
+            margin-bottom: 1.6rem;
+            font-size: 0.95rem;
+            border-left: 3px solid #C44B3C;
+            padding-left: 14px;
+            background: #FFF8EC;
+        }
+
+        .questions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .card-item {
+            background: white;
+            border-radius: 20px;
+            padding: 0.8rem 1.2rem;
+            border: 1px solid #F0E2CD;
+            transition: all 0.2s;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .card-item:hover {
+            border-color: #E5A93D;
+        }
+
+        .question-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1E3A5F;
+            background: #FFF8EC;
+            padding: 0.3rem 0.6rem;
+            border-radius: 16px;
+            flex: 2;
+            min-width: 140px;
+        }
+        .highlight {
+            color: #C44B3C;
+            font-weight: 600;
+        }
+
+        select, input {
+            background: white;
+            border: 1px solid #E5A93D;
+            border-radius: 40px;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            color: #1E3A5F;
+            font-weight: 500;
+            min-width: 160px;
+        }
+        select {
+            cursor: pointer;
+        }
+        input {
+            cursor: text;
+        }
+
+        .btn-answer {
+            background-color: #E5A93D;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #1E3A5F;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .btn-answer:hover {
+            background-color: #C44B3C;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .answer-box {
+            display: none;
+            background: #FFF8EC;
+            border-left: 4px solid #C44B3C;
+            padding: 0.6rem 1rem;
+            margin-top: 0.7rem;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            color: #2C2C2C;
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .german-word {
+            font-weight: 600;
+            color: #1E3A5F;
+            background: #FFF0DF;
+            padding: 0.1rem 0.4rem;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .inline-icon {
+            font-size: 1.2rem;
+            margin-right: 4px;
+        }
+
+        @media (max-width: 700px) {
+            .card-item { flex-direction: column; align-items: stretch; }
+            .btn-answer { align-self: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>
+        <span class="inline-icon">❓</span> Порядок слов: вопросы и инверсия
+    </h1>
+    <div class="subhead">Учимся задавать вопросы и менять порядок слов. Ответы по клику.</div>
+
+    <!-- =========== ЗАДАНИЕ 1: Переделай в вопрос (да/нет) =========== -->
+    <div class="task-section">
+        <div class="task-title"><span>1</span> Переделай утверждение в вопрос без вопросительного слова (да/нет)</div>
+        <div class="task-desc">Напиши вопрос, начиная с глагола. Пример: <strong>Du bist müde. → Bist du müde?</strong></div>
+        <div class="questions-grid" id="task1">
+            <div class="card-item">
+                <div class="question-text">a) Er ist Student. →</div>
+                <input type="text" id="q1a" placeholder="Deine Frage">
+                <button class="btn-answer" data-answer="Ist er Student?">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">b) Ihr habt Zeit. →</div>
+                <input type="text" id="q1b" placeholder="Deine Frage">
+                <button class="btn-answer" data-answer="Habt ihr Zeit?">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">c) Sie (она) hat einen Bruder. →</div>
+                <input type="text" id="q1c" placeholder="Deine Frage">
+                <button class="btn-answer" data-answer="Hat sie einen Bruder?">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">d) Das Buch ist interessant. →</div>
+                <input type="text" id="q1d" placeholder="Deine Frage">
+                <button class="btn-answer" data-answer="Ist das Buch interessant?">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">e) Wir lernen Deutsch. →</div>
+                <input type="text" id="q1e" placeholder="Deine Frage">
+                <button class="btn-answer" data-answer="Lernen wir Deutsch?">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========== ЗАДАНИЕ 2: Составь вопросы с вопросительным словом =========== -->
+    <div class="task-section">
+        <div class="task-title"><span>2</span> Составь вопросы к данным ответам</div>
+        <div class="task-desc">Используй подходящее вопросительное слово (Wer, Was, Wo, Wohin, Woher, Wie, Wie viele, Warum и т.д.).</div>
+        <div class="questions-grid" id="task2">
+            <div class="card-item">
+                <div class="question-text">a) Meine Familie ist groß. → (Wie?)</div>
+                <input type="text" id="q2a" placeholder="Deine Frage">
+                <button class="btn-answer" data-answer="Wie ist deine Familie?">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">b) Ich habe zwei Katzen. → (Wie viele?)</div>
+                <input type="text" id="q2b" placeholder="Deine Frage">
+                <button class="btn-answer" data-answer="Wie viele Katzen hast du?">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">c) Ich wohne in Moskau. → (Wo?)</div>
+                <input type="text" id="q2c" placeholder="Deine Frage">
+                <button class="btn-answer" data-answer="Wo wohnst du?">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">d) Das ist mein Bruder. → (Wer?)</div>
+                <input type="text" id="q2d" placeholder="Deine Frage">
+                <button class="btn-answer" data-answer="Wer ist das?">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">e) Ich komme aus Deutschland. → (Woher?)</div>
+                <input type="text" id="q2e" placeholder="Deine Frage">
+                <button class="btn-answer" data-answer="Woher kommst du?">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========== ЗАДАНИЕ 3: Перестрой с обратным порядком =========== -->
+    <div class="task-section">
+        <div class="task-title"><span>3</span> Перестрой предложение, начиная с выделенного слова (инверсия)</div>
+        <div class="task-desc">Поставь выделенное слово на первое место, глагол – на второе. Пример: <strong>Ich bin <span class="highlight">heute</span> hier. → Heute bin ich hier.</strong></div>
+        <div class="questions-grid" id="task3">
+            <div class="card-item">
+                <div class="question-text">a) Ich habe <span class="highlight">am Montag</span> Zeit. →</div>
+                <input type="text" id="inv3a" placeholder="Dein Satz">
+                <button class="btn-answer" data-answer="Am Montag habe ich Zeit.">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">b) Wir gehen <span class="highlight">ins Kino</span>. →</div>
+                <input type="text" id="inv3b" placeholder="Dein Satz">
+                <button class="btn-answer" data-answer="Ins Kino gehen wir.">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">c) Die Katze ist <span class="highlight">schwarz</span>. →</div>
+                <input type="text" id="inv3c" placeholder="Dein Satz">
+                <button class="btn-answer" data-answer="Schwarz ist die Katze.">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">d) Er ist <span class="highlight">morgen</span> müde. →</div>
+                <input type="text" id="inv3d" placeholder="Dein Satz">
+                <button class="btn-answer" data-answer="Morgen ist er müde.">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">e) Meine Oma wohnt <span class="highlight">in Berlin</span>. →</div>
+                <input type="text" id="inv3e" placeholder="Dein Satz">
+                <button class="btn-answer" data-answer="In Berlin wohnt meine Oma.">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========== ЗАДАНИЕ 4: Перевод на немецкий =========== -->
+    <div class="task-section">
+        <div class="task-title"><span>4</span> Переведи на немецкий, соблюдая порядок слов</div>
+        <div class="task-desc">Напиши перевод. Обрати внимание на порядок слов в вопросе и при инверсии.</div>
+        <div class="questions-grid" id="task4">
+            <div class="card-item">
+                <div class="question-text">a) У тебя есть время? (простой вопрос) →</div>
+                <input type="text" id="trans4a" placeholder="Dein Satz">
+                <button class="btn-answer" data-answer="Hast du Zeit?">🌐 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">b) Где ты живёшь? →</div>
+                <input type="text" id="trans4b" placeholder="Dein Satz">
+                <button class="btn-answer" data-answer="Wo wohnst du?">🌐 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">c) Сколько у тебя братьев? →</div>
+                <input type="text" id="trans4c" placeholder="Dein Satz">
+                <button class="btn-answer" data-answer="Wie viele Brüder hast du?">🌐 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">d) Сегодня мы учим немецкий. (начни с «сегодня») →</div>
+                <input type="text" id="trans4d" placeholder="Dein Satz">
+                <button class="btn-answer" data-answer="Heute lernen wir Deutsch.">🌐 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">e) Почему ты усталый? →</div>
+                <input type="text" id="trans4e" placeholder="Dein Satz">
+                <button class="btn-answer" data-answer="Warum bist du müde?">🌐 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========== ДОПОЛНИТЕЛЬНОЕ ЗАДАНИЕ 5: Вставь вопросительное слово =========== -->
+    <div class="task-section">
+        <div class="task-title"><span>5</span> Вставь подходящее вопросительное слово</div>
+        <div class="task-desc">Выбери правильное вопросительное слово из выпадающего списка.</div>
+        <div class="questions-grid" id="task5">
+            <div class="card-item">
+                <div class="question-text">a) _______ heißt du? – Ich heiße Anna.</div>
+                <select id="fw5a">
+                    <option value="">-- wähle --</option>
+                    <option value="Wer">Wer</option>
+                    <option value="Wie">Wie</option>
+                    <option value="Wo">Wo</option>
+                    <option value="Was">Was</option>
+                </select>
+                <button class="btn-answer" data-answer="Wie">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">b) _______ wohnst du? – Ich wohne in Berlin.</div>
+                <select id="fw5b">
+                    <option value="">-- wähle --</option>
+                    <option value="Wo">Wo</option>
+                    <option value="Wohin">Wohin</option>
+                    <option value="Woher">Woher</option>
+                    <option value="Wie">Wie</option>
+                </select>
+                <button class="btn-answer" data-answer="Wo">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">c) _______ kommst du? – Ich komme aus Russland.</div>
+                <select id="fw5c">
+                    <option value="">-- wähle --</option>
+                    <option value="Wo">Wo</option>
+                    <option value="Wohin">Wohin</option>
+                    <option value="Woher">Woher</option>
+                    <option value="Warum">Warum</option>
+                </select>
+                <button class="btn-answer" data-answer="Woher">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+            <div class="card-item">
+                <div class="question-text">d) _______ ist deine Schwester? – Sie ist 16 Jahre alt.</div>
+                <select id="fw5d">
+                    <option value="">-- wähle --</option>
+                    <option value="Wie alt">Wie alt</option>
+                    <option value="Wie viel">Wie viel</option>
+                    <option value="Wie viele">Wie viele</option>
+                    <option value="Wie lange">Wie lange</option>
+                </select>
+                <button class="btn-answer" data-answer="Wie alt">🔎 Ответ</button>
+                <div class="answer-box"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Обработка всех кнопок "Ответ"
+    document.querySelectorAll('.btn-answer').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const answerDiv = this.nextElementSibling;
+            if (!answerDiv || !answerDiv.classList.contains('answer-box')) return;
+
+            let correctText = '';
+
+            // Для всех заданий используется data-answer
+            if (this.hasAttribute('data-answer')) {
+                const correct = this.getAttribute('data-answer');
+                // Если ответ начинается с "✅", значит это уже готовый ответ, но мы добавляем форматирование
+                correctText = `✅ Правильный ответ: <span class="german-word">${correct}</span>`;
+            }
+
+            if (correctText) {
+                if (answerDiv.style.display === 'none' || answerDiv.style.display === '') {
+                    answerDiv.innerHTML = correctText;
+                    answerDiv.style.display = 'block';
+                } else {
+                    answerDiv.style.display = 'none';
+                }
+            } else {
+                answerDiv.innerHTML = '⚠️ Не удалось определить ответ.';
+                answerDiv.style.display = 'block';
+            }
+        });
+    });
+
+    // Скрыть все блоки ответов изначально
+    document.querySelectorAll('.answer-box').forEach(box => box.style.display = 'none');
+</script>
+</body>
+</html>
